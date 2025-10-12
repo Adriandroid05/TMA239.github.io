@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block content %}
+<header class="page-header">
+    <h2 class="page-title">BOOK DETAILS</h2>
+</header>
+
+<div class="book-detail-card">
+    <div class="book-detail-cover">
+        <img src="{{ book.cover_image }}" alt="Cover of {{ book.title }}">
+    </div>
+    <div class="book-detail-info">
+        <h3>{{ book.title }}</h3>
+        <p class="author">By {{ book.author }}</p>
+        <p class="meta">
+            <strong>Category:</strong> {{ book.category }}, {{ book.genres|join(', ') }}<br>
+            <strong>Pages:</strong> {{ book.pages }}<br>
+            <strong>Copies Available:</strong> {{ book.copies_available }}
+        </p>
+        <div class="full-description">
+            <p>{{ book.description }}</p>
+        </div>
+        <a href="{{ url_for('book_titles') }}" class="back-btn">Back to Book Titles</a>
+    </div>
+</div>
+{% endblock %}

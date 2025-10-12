@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SG Library</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <h1 class="sidebar-title">SG Library</h1>
+            <nav>
+                <ul>
+                    <li class="active">
+                        <a href="{{ url_for('book_titles') }}">Book Titles</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="sidebar-image">
+                <img src="{{ url_for('static', filename='images/sidebar_image.png') }}" alt="Library study space">
+            </div>
+        </aside>
+        <main class="main-content">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>
